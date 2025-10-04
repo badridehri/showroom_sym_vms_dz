@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie - MotoVente Showroom</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        .gallery-item {
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-black text-white py-4 sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i data-feather="zap" class="text-red-500"></i>
+                <span class="font-bold text-xl">MotoVente</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="hover:text-red-500 font-medium">Accueil</a>
+                <a href="index.html#catalogue" class="hover:text-red-500 font-medium">Catalogue</a>
+                <a href="#" class="text-red-500 font-medium">Galerie</a>
+                <a href="index.html#contact" class="hover:text-red-500 font-medium">Contact</a>
+            </div>
+            <button class="md:hidden" id="menu-toggle">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden bg-black py-2" id="mobile-menu">
+            <div class="container mx-auto px-4 flex flex-col space-y-3">
+                <a href="index.html" class="hover:text-red-500">Accueil</a>
+                <a href="index.html#catalogue" class="hover:text-red-500">Catalogue</a>
+                <a href="#" class="text-red-500">Galerie</a>
+                <a href="index.html#contact" class="hover:text-red-500">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Gallery Main Content -->
+    <main class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h1 class="text-3xl md:text-4xl font-bold mb-4">Galerie MotoVente</h1>
+                <p class="text-gray-600 max-w-2xl mx-auto">Découvrez nos motos sous tous les angles dans notre showroom</p>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+            </div>
+            
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center mb-8 gap-2">
+                <button class="px-4 py-2 bg-red-600 text-white rounded-full font-medium">Tous</button>
+                <button class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-full">Showroom</button>
+                <button class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-full">En route</button>
+                <button class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-full">Détails</button>
+                <button class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-full">Événements</button>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item bg-white rounded-lg overflow-hidden cursor-pointer" onclick="openModal('http://static.photos/automotive/1200x800/20', 'SYM Jet 14 en showroom')">
+                    <img src="http://static.photos/automotive/600x400/20" alt="SYM Jet 14" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold">SYM Jet 14</h3>
+                        <p class="text-gray-600 text-sm">Showroom</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item bg-white rounded-lg overflow-hidden cursor-pointer" onclick="openModal('http://static.photos/automotive/1200x800/21', 'Yamaha VMAX en ville')">
+                    <img src="http://static.photos/automotive/600x400/21" alt="Yamaha VMAX" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold">Yamaha VMAX</h3>
+                        <p class="text-gray-600 text-sm">En route</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item bg-white rounded-lg overflow-hidden cursor-pointer" onclick="openModal('http://static.photos/automotive/1200x800/22', 'Détail moteur TMAX')">
+                    <img src="http://static.photos/automotive/600x400/22" alt="Détail moteur" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold">Détail moteur</h3>
+                        <p class="text-gray-600 text-sm">Détails</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item bg-white rounded-lg overflow-hidden cursor-pointer" onclick="openModal('http://static.photos/automotive/1200x800/23', 'Moto custom événement')">
+                    <img src="http://static.photos/automotive/600x400/23" alt="Moto custom" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold">Moto custom</h3>
+                        <p class="text-gray-600 text-sm">Événement</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item bg-white rounded-lg overflow-hidden cursor-pointer" onclick="openModal('http://static.photos/automotive/1200x800/24', 'Collection SYM')">
+                    <img src="http://static.photos/automotive/600x400/24" alt="Collection SYM" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold">Collection SYM</h3>
+                        <p class="text-gray-600 text-sm">Showroom</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item bg-white rounded-lg overflow-hidden cursor-pointer" onclick="openModal('http://static.photos/automotive/1200x800/25', 'Yamaha TMAX sur route')">
+                    <img src="http://static.photos/automotive/600x400/25" alt="Yamaha TMAX" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold">Yamaha TMAX</h3>
+                        <p class="text-gray-600 text-sm">En route</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 7 -->
+                <div class="gallery-item bg-white rounded-lg overflow-hidden cursor-pointer" onclick="openModal('http://static.photos/automotive/1200x800/26', 'Suspension VMAX')">
+                    <img src="http://static.photos/automotive/600x400/26" alt="Suspension" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold">Suspension</h3>
+                        <p class="text-gray-600 text-sm">Détails</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 8 -->
+                <div class="gallery-item bg-white rounded-lg overflow-hidden cursor-pointer" onclick="openModal('http://static.photos/automotive/1200x800/27', 'Rencontre motards')">
+                    <img src="http://static.photos/automotive/600x400/27" alt="Rencontre motards" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold">Rencontre motards</h3>
+                        <p class="text-gray-600 text-sm">Événement</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 9 -->
+                <div class="gallery-item bg-white rounded-lg overflow-hidden cursor-pointer" onclick="openModal('http://static.photos/automotive/1200x800/28', 'SYM Jet 14 rouge')">
+                    <img src="http://static.photos/automotive/600x400/28" alt="SYM Jet 14 rouge" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold">SYM Jet 14 rouge</h3>
+                        <p class="text-gray-600 text-sm">Showroom</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 10 -->
+                <div class="gallery-item bg-white rounded-lg overflow-hidden cursor-pointer" onclick="openModal('http://static.photos/automotive/1200x800/29', 'VMAX accélération')">
+                    <img src="http://static.photos/automotive/600x400/29" alt="VMAX accélération" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold">VMAX accélération</h3>
+                        <p class="text-gray-600 text-sm">En route</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 11 -->
+                <div class="gallery-item bg-white rounded-lg overflow-hidden cursor-pointer" onclick="openModal('http://static.photos/automotive/1200x800/30', 'Tableau de bord TMAX')">
+                    <img src="http://static.photos/automotive/600x400/30" alt="Tableau de bord" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold">Tableau de bord</h3>
+                        <p class="text-gray-600 text-sm">Détails</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 12 -->
+                <div class="gallery-item bg-white rounded-lg overflow-hidden cursor-pointer" onclick="openModal('http://static.photos/automotive/1200x800/31', 'Showroom nocturne')">
+                    <img src="http://static.photos/automotive/600x400/31" alt="Showroom nocturne" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold">Showroom nocturne</h3>
+                        <p class="text-gray-600 text-sm">Événement</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button class="bg-black hover:bg-gray-800 text-white font-bold py-3 px-8 rounded-full inline-flex items-center transition duration-300">
+                    Charger plus <i data-feather="plus" class="ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none">
+        <div class="modal-content relative max-w-4xl w-full">
+            <button onclick="closeModal()" class="absolute -top-12 right-0 text-white hover:text-red-500">
+                <i data-feather="x" class="w-8 h-8"></i>
+            </button>
+            <div class="bg-white rounded-lg overflow-hidden">
+                <img id="modalImage" src="" alt="" class="w-full max-h-[80vh] object-contain">
+                <div class="p-4">
+                    <h3 id="modalTitle" class="text-xl font-bold"></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <i data-feather="zap" class="text-red-500"></i>
+                    <span class="font-bold">MotoVente Showroom</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white"><i data-feather="facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i data-feather="instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i data-feather="youtube"></i></a>
+                </div>
+                <div class="text-gray-400 text-sm mt-4 md:mt-0">
+                    © 2023 MotoVente. Tous droits réservés.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Modal functions
+        function openModal(imageSrc, title) {
+            document.getElementById('modalImage').src = imageSrc;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('imageModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            document.getElementById('imageModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Initialize feather icons
+        feather.replace();
+        
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
